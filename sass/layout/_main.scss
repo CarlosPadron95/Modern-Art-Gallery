@@ -1,0 +1,167 @@
+@use "../abstracts/variables" as *;
+@use "../base/typography" as *;
+.main {
+  width: 100%;
+  padding: 0 16px;
+  max-width: 100%;
+  overflow: hidden;
+  &_image {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+  .image2 {
+    margin-bottom: 16px;
+  }
+  .image3 {
+    margin-bottom: 16px;
+  }
+  &_title {
+    font-family: $heading-font;
+    font-size: 55px;
+    line-height: 50px;
+    color: $black;
+    font-weight: 900;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    span {
+      display: block;
+    }
+  }
+  &_subtitle {
+    font-family: $body-font;
+    color: $grey;
+    line-height: 28px;
+    font-weight: 300;
+    font-size: 20px;
+    margin-bottom: 32px;
+  }
+  &_footer {
+    background-color: $black;
+    margin-bottom: 120px;
+    &_title {
+      font-family: $heading-font;
+      font-size: 50px;
+      line-height: 50px;
+      color: $white;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding-top: 48px;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-bottom: 24px;
+      span {
+        display: block;
+      }
+    }
+    &_subtitle {
+      font-family: $body-font;
+      color: $white;
+      line-height: 28px;
+      font-weight: 300;
+      font-size: 18px;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-bottom: 47px;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 0 40px;
+  }
+  .main_hero {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 68px;
+    margin-bottom: 11px;
+    figure {
+      order: 1;
+      min-width: 398px;
+      img {
+        margin: 0;
+      }
+    }
+  }
+  .main_subtitle {
+    font-size: 18px;
+    margin: 0;
+  }
+  .hero_down {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto auto;
+    gap: 11px;
+    margin-bottom: 120px;
+
+    figure {
+      margin: 0;
+    }
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+    }
+    .main_image {
+      display: block;
+
+      height: 100%;
+      object-fit: cover;
+      margin: 0;
+    }
+    .hero_down_main_image2 {
+      grid-row: 1 / 3;
+    }
+    .hero_down_main_image3 {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+    }
+    .main_footer {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      margin-bottom: 0;
+      padding: 85px 28px;
+      &_title {
+        padding: 0;
+        padding-bottom: 24px;
+      }
+      &_subtitle {
+        padding: 0;
+      }
+    }
+  }
+}
+
+/*Desktop*/
+@media (min-width: 1439px) {
+  .main {
+    padding: 0 165px;
+    &_hero {
+      gap: 125px;
+    }
+    .hero_info {
+      width: 350px;
+
+      .main_title {
+        font-size: 60px;
+        line-height: 60px;
+      }
+      .main_subtitle {
+        font-size: 20px;
+      }
+    }
+    .main_footer {
+      padding: 65px 48px;
+    }
+    .main_footer_title {
+      font-size: 60px;
+    }
+    .main_footer_subtitle {
+      font-size: 20px;
+    }
+  }
+}

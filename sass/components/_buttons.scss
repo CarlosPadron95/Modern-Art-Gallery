@@ -1,0 +1,9 @@
+@use "../abstracts/mixins" as *;
+
+.header_button {
+  @include button1();
+}
+
+.back_button {
+  @include button2();
+}

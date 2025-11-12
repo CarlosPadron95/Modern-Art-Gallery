@@ -1,0 +1,143 @@
+@use "../abstracts/variables" as *;
+@use "../base/typography" as *;
+
+.header {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  figure {
+    order: 1;
+  }
+  &_img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    margin-bottom: 32px;
+  }
+  .header_title_container {
+    order: 2;
+  }
+  &_title {
+    padding: 0 16px;
+    font-family: $heading-font;
+    font-size: 67px;
+    line-height: 60px;
+    color: $black;
+    font-weight: 900;
+    margin-bottom: 32px;
+    span {
+      display: block;
+    }
+  }
+  .header_subtitle_container {
+    padding: 0 16px;
+    order: 3;
+  }
+  &_subtitle {
+    font-family: $body-font;
+    color: $grey;
+    line-height: 28px;
+    font-weight: 300;
+    font-size: 20px;
+    margin-bottom: 32px;
+  }
+  &_button {
+    margin-bottom: 130px;
+  }
+}
+
+/*Tablet*/
+@media (min-width: 768px) {
+  .header {
+    padding-right: 40px;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 35% 65%;
+    grid-template-areas:
+      "image title"
+      "image text";
+    &_title {
+      margin-bottom: 0px;
+      padding: 0;
+      line-height: 65px;
+      font-size: 68px;
+    }
+    &_subtitle {
+      margin-bottom: 48px;
+      font-size: 18px;
+    }
+    figure {
+      grid-area: image;
+      margin-bottom: 120px;
+    }
+    .header_title_container {
+      grid-area: title;
+      padding-top: 150px;
+      min-width: 340px;
+      position: relative;
+      right: 50px;
+      align-self: end;
+      margin-bottom: 32px;
+    }
+    .header_subtitle_container {
+      grid-area: text;
+      padding: 0;
+      max-width: 340px;
+      position: relative;
+      right: 50px;
+    }
+  }
+}
+
+/*Desktop*/
+@media (min-width: 1439px) {
+  .header {
+    display: grid;
+    grid-template-columns: 3fr 4fr 3fr;
+    grid-template-areas: "title image info";
+    grid-template-rows: auto;
+    margin-bottom: 180px;
+    padding: 0;
+    .header_title_container {
+      grid-area: title;
+      position: static;
+      background-color: $black;
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      .header_title {
+        color: $white;
+        margin: 0;
+        position: relative;
+        top: 189px;
+        left: 190px;
+        font-size: 90px;
+        line-height: 100px;
+      }
+    }
+    figure {
+      grid-area: image;
+      margin: 0;
+      .header_img {
+        margin: 0;
+        width: 100%;
+      }
+    }
+    .header_subtitle_container {
+      grid-area: info;
+      height: 100%;
+      position: relative;
+      width: 300px;
+      top: 250px;
+      right: 70px;
+      min-width: 320px;
+      .header_subtitle {
+        font-size: 20px;
+      }
+    }
+  }
+}

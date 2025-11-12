@@ -1,0 +1,105 @@
+@use "../abstracts/variables" as *;
+@use "../base/typography" as *;
+
+.location_header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.location_main {
+  width: 100%;
+
+  max-width: 100%;
+  overflow: hidden;
+}
+.map_section {
+  width: 100%;
+
+  .map_image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+.address_section {
+  background-color: $black;
+  h1 {
+    color: $white;
+    font-family: $heading-font;
+    font-size: 50px;
+    padding: 48px 16px;
+    font-weight: 900;
+  }
+  h2 {
+    color: $brown;
+    font-family: $heading-font;
+    padding-left: 16px;
+    padding-bottom: 20px;
+    font-size: 32px;
+    font-weight: 900;
+  }
+  p {
+    color: $white;
+    font-size: 18px;
+    font-family: $body-font;
+    padding-left: 16px;
+    padding-right: 16px;
+    line-height: 28px;
+    font-weight: 200;
+    &:last-of-type {
+      padding-top: 20px;
+      padding-bottom: 56px;
+    }
+  }
+}
+
+/*Tablet*/
+@media (min-width: 768px) {
+  .location_header {
+    padding-left: 39px;
+  }
+  .address_section {
+    display: flex;
+    padding: 88px 40px 80px;
+    gap: 68px;
+    h1 {
+      font-size: 55px;
+      padding: 0;
+    }
+    h2 {
+      padding: 0;
+    }
+    p {
+      padding: 0;
+      &:last-of-type {
+        padding-bottom: 0px;
+      }
+    }
+  }
+}
+
+/*Desktop*/
+@media (min-width: 1439px) {
+  .location_header {
+    padding-left: 156px;
+  }
+  .address_section {
+    gap: 220px;
+    padding: 104px 165px 128px;
+    h1 {
+      font-size: 70px;
+      line-height: 70px;
+    }
+    h2 {
+      padding-bottom: 24px;
+    }
+    p {
+      font-size: 20px;
+      &:last-of-type {
+        padding-top: 32px;
+      }
+    }
+  }
+}

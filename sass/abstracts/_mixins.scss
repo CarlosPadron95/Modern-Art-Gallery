@@ -1,0 +1,124 @@
+@use "../abstracts/variables" as *;
+@use "../base/typography" as *;
+@use "sass:color";
+
+@mixin breakpoint($bp) {
+  @if $bp == "tablet" {
+    @media (min-width: $bp-tablet) {
+      @content;
+    }
+  }
+
+  @if $bp == "tablethorizontal" {
+    @media (min-width: $bp-tablet-horizontal) {
+      @content;
+    }
+  }
+
+  @if $bp == "desktop" {
+    @media (min-width: $bp-desktop) {
+      @content;
+    }
+  }
+
+  @if $bp == "desktopxl" {
+    @media (min-width: $bp-desktop-xl) {
+      @content;
+    }
+  }
+}
+
+/*Buttons*/
+
+@mixin button1() {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: $heading-font;
+  font-weight: 500;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  .button_text {
+    background-color: $black;
+    color: $white;
+    padding: 25px 33px;
+    font-size: 26px;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+  .button_icon {
+    background-color: $brown;
+    padding: 24px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+    img {
+      width: 13px;
+      height: auto;
+      display: block;
+    }
+  }
+  &:hover {
+    .button_text {
+      background-color: color.adjust($brown, $lightness: 10%);
+    }
+    .button_icon {
+      background-color: color.adjust($black, $lightness: 10%);
+    }
+  }
+}
+
+@mixin button2() {
+  display: inline-flex;
+  align-items: stretch;
+  text-decoration: none;
+  font-family: $heading-font;
+  font-weight: 500;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  line-height: 1;
+
+  .button_icon {
+    background-color: $brown;
+    padding: 25px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+    line-height: 1;
+
+    img {
+      width: 13px;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .button_text {
+    background-color: $black;
+    color: $white;
+    padding: 25px 33px;
+    font-size: 26px;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    .button_icon {
+      background-color: color.adjust($black, $lightness: 10%);
+    }
+
+    .button_text {
+      background-color: color.adjust($brown, $lightness: 10%);
+    }
+  }
+}
